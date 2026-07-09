@@ -6,7 +6,8 @@
 | ![Voxgig](https://www.voxgig.com/res/img/vgt01r.png) | This open source module is sponsored and supported by [Voxgig](https://www.voxgig.com). |
 |---|---|
 
-## Install
+
+This plugin is included by default in Seneca 2.x.
 
 This is needed only for Seneca 3.x and above.
 
