@@ -22,6 +22,12 @@ require('seneca')()
   .use('parambulator')
 ```
 
+## Install
+
+```sh
+npm install @seneca/parambulator
+```
+
 ## Quick Example
 
 ```js
