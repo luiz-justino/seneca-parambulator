@@ -1,24 +1,14 @@
 ![Seneca](http://senecajs.org/files/assets/seneca-logo.png)
+> A [Seneca.js][] plugin
 
-> A [Seneca.js][] plugin that validates messages using the
-> [parambulator](https://github.com/rjrodger/parambulator) module.
+# @seneca/parambulator
 
-# seneca-parambulator
-[![npm version][npm-badge]][npm-url]
-[![Dependency Status][david-badge]][david-url]
-[![Build Status][travis-badge]][travis-url]
-[![Gitter][gitter-badge]][gitter-url]
+| ![Voxgig](https://www.voxgig.com/res/img/vgt01r.png) | This open source module is sponsored and supported by [Voxgig](https://www.voxgig.com). |
+|---|---|
+
 
 This plugin is included by default in Seneca 2.x.
 
-**NOTE**: This plugin will not be included by default in Seneca 3.x
-  and above, and will need to be installed manually.
-
-### Seneca compatibility
-
-Supports Seneca versions **1.x** - **3.x**
-
-## Installation
 This is needed only for Seneca 3.x and above.
 
 ```sh
@@ -32,7 +22,35 @@ require('seneca')()
   .use('parambulator')
 ```
 
-## Usage
+## Install
+
+```sh
+npm install @seneca/parambulator
+```
+
+## Quick Example
+
+```js
+require('seneca')()
+  .use('seneca-parambulator')
+```
+
+## More Examples
+
+See [test/](test/) for usage examples.
+
+## Motivation
+
+Validates Seneca action messages using the parambulator schema validation library.
+
+## Support
+
+If you're using this module and need help, you can:
+
+- Post a [github issue][]
+- Tweet to [@senecajs][]
+
+## API
 
 You can validate action messages by providing
 [parambulator](https://github.com/senecajs/seneca-parambulator) rules as part of the
@@ -56,18 +74,25 @@ require('seneca')
 Any properties in the action pattern that are not constants are
 interpreted as_ parambulator_ rules.
 
-
 ## Contributing
 
-The [Senecajs org][] encourages open participation. If you feel you
-can help in any way, be it with documentation, examples, extra
-testing, or new features please get in touch.
+The [Senecajs org][] encourages open participation. If you feel you can help in any way, be it with documentation, examples, extra testing, or new features please get in touch.
 
+### Running tests
 
-## License
-Copyright (c) 2016, Richard Rodger and other contributors.
-Licensed under [MIT][].
+```sh
+npm run test
+```
 
+## Background
+
+Uses [parambulator](https://github.com/rjrodger/parambulator) for schema validation.
+
+[![npm version][npm-badge]][npm-url]
+[![Dependency Status][david-badge]][david-url]
+[![Build Status][travis-badge]][travis-url]
+[![Gitter][gitter-badge]][gitter-url]
+[parambulator](https://github.com/senecajs/seneca-parambulator) rules as part of the
 [MIT]: ./LICENSE
 [npm-badge]: https://badge.fury.io/js/seneca-parambulator.svg
 [npm-url]: https://badge.fury.io/js/seneca-parambulator

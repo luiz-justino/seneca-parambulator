@@ -1,5 +1,5 @@
 {
-  "name": "seneca-parambulator",
+  "name": "@seneca/parambulator",
   "version": "0.3.0",
   "description": "Seneca plugin that provides parambulator message validation.",
   "main": "parambulator.js",

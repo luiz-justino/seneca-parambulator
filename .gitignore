@@ -18,3 +18,4 @@ node_modules
 
 docs/coverage.html
 docs/annotated
+package-lock.json
