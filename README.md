@@ -1,7 +1,7 @@
 ![Seneca](http://senecajs.org/files/assets/seneca-logo.png)
 > A [Seneca.js](http://senecajs.org) plugin
 
-# seneca-parambulator
+# @seneca/parambulator
 
 [![npm version](https://img.shields.io/npm/v/seneca-parambulator.svg)](https://npmjs.com/package/seneca-parambulator)
 [![build](https://github.com/senecajs/seneca-parambulator/actions/workflows/build.yml/badge.svg)](https://github.com/senecajs/seneca-parambulator/actions/workflows/build.yml)
