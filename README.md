@@ -10,53 +10,11 @@
 | ![Voxgig](https://www.voxgig.com/res/img/vgt01r.png) | This open source module is sponsored and supported by [Voxgig](https://www.voxgig.com). |
 |---|---|
 
-| ![Voxgig](https://www.voxgig.com/res/img/vgt01r.png) | This open source module is sponsored and supported by [Voxgig](https://www.voxgig.com). |
-|---|---|
-This plugin is included by default in Seneca 2.x.
-This is needed only for Seneca 3.x and above.
-```sh
-npm install seneca-parambulator
-```
-And in your code:
-```js
-require('seneca')()
-  .use('parambulator')
-```
-```js
-require('seneca')()
-  .use('seneca-parambulator')
-```
-See [test/](test/) for usage examples.
-Validates Seneca action messages using the parambulator schema validation library.
-If you're using this module and need help, you can:
-- Post a [github issue][]
-- Tweet to [@senecajs][]
-You can validate action messages by providing
-[parambulator](https://github.com/senecajs/seneca-parambulator) rules as part of the
-action definition.
-```js
-require('seneca')
-    .use('parambulator') // not needed if Seneca 2.x
-    .add(
-      {
-        a: 1,
-        b: {required$: true}
-      },
-      function (msg, done) {
-        done(null, {c: msg.b})
-      })
-    .act('a:1,b:2') // valid
-    .act('a:1') // invalid as no b value
-```
-Any properties in the action pattern that are not constants are
-interpreted as_ parambulator_ rules.
-The [Senecajs org][] encourages open participation. If you feel you can help in any way, be it with documentation, examples, extra testing, or new features please get in touch.
-```sh
-npm run test
-```
-Uses [parambulator](https://github.com/rjrodger/parambulator) for schema validation.
+Validates Seneca action messages using the [parambulator](https://github.com/rjrodger/parambulator) schema validation library.
 
 ## Install
+
+This plugin is included by default in Seneca 2.x. For Seneca 3.x and above:
 
 ```sh
 npm install seneca-parambulator
@@ -69,13 +27,32 @@ require('seneca')()
   .use('seneca-parambulator')
 ```
 
+You can validate action messages by providing parambulator rules as part of the action definition:
+
+```js
+require('seneca')
+  .use('parambulator') // not needed if Seneca 2.x
+  .add(
+    {
+      a: 1,
+      b: {required$: true}
+    },
+    function (msg, done) {
+      done(null, {c: msg.b})
+    })
+  .act('a:1,b:2') // valid
+  .act('a:1')     // invalid as no b value
+```
+
+Any properties in the action pattern that are not constants are interpreted as parambulator rules.
+
 ## More Examples
 
 See [test/](test/) for more usage examples.
 
 ## Motivation
 
-Validates Seneca action messages using the parambulator schema validation library.
+Provides parameter validation for Seneca action messages. This plugin lets you define validation rules directly in the action pattern, keeping validation close to the action definition.
 
 ## Support
 
@@ -87,27 +64,20 @@ If you're using this module and need help, you can:
 
 ## API
 
-You can validate action messages by providing
-[parambulator](https://github.com/senecajs/seneca-parambulator) rules as part of the
-action definition.
+Validation rules are defined inline in the action pattern using [parambulator](https://github.com/rjrodger/parambulator) syntax:
 
 ```js
-require('seneca')
-    .use('parambulator') // not needed if Seneca 2.x
-    .add(
-      {
-        a: 1,
-        b: {required$: true}
-      },
-      function (msg, done) {
-        done(null, {c: msg.b})
-      })
-    .act('a:1,b:2') // valid
-    .act('a:1') // invalid as no b value
+seneca.add(
+  {
+    role: 'foo',
+    cmd: 'bar',
+    name: {required$: true, string$: true}
+  },
+  function (msg, done) {
+    done(null, {result: msg.name})
+  }
+)
 ```
-
-Any properties in the action pattern that are not constants are
-interpreted as_ parambulator_ rules.
 
 ## Contributing
 
@@ -115,15 +85,4 @@ The [Senecajs org](https://github.com/senecajs/) encourages open participation. 
 
 ## Background
 
-Uses [parambulator](https://github.com/rjrodger/parambulator) for schema validation.
-
-[![npm version][npm-badge]][npm-url]
-[![Dependency Status][david-badge]][david-url]
-[![Build Status][travis-badge]][travis-url]
-[![Gitter][gitter-badge]][gitter-url]
-[parambulator](https://github.com/senecajs/seneca-parambulator) rules as part of the
-[Senecajs org]: https://github.com/senecajs/
-[Seneca.js]: https://www.npmjs.com/package/seneca
-[@senecajs]: http://twitter.com/senecajs
-[senecajs.org]: http://senecajs.org/
-[github issue]: https://github.com/senecajs/seneca-parambulator/issues
+Part of the [Senecajs org](https://github.com/senecajs/). This plugin is based on the [parambulator](https://github.com/rjrodger/parambulator) validation library by Richard Rodger.
